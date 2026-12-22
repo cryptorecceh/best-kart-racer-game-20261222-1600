@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clockwork Orchard Grand Prix — a wind-up kart racer</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌰</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <!-- Title / main menu -->
+  <section id="menu" class="overlay">
+    <div class="panel menu-panel">
+      <div class="badge">EST. THE FIRST THAW · 12 RACERS · 4 CIRCUITS</div>
+      <h1>Clockwork<br>Orchard<br><span>Grand Prix</span></h1>
+      <p class="tagline">Wind up your acorn kart, drift the cider bends, and out-run
+        eleven orchard rivals through spring blossom, frost, canyon dust and moonlight.</p>
+      <div class="mode-grid" id="modeGrid">
+        <button class="mode-card selected" data-mode="gp">
+          <strong>🏆 Orchard Cup</strong>
+          <small>Championship over all 4 circuits. Points decide the Golden Wind-Up Key.</small>
+        </button>
+        <button class="mode-card" data-mode="single">
+          <strong>🏁 Single Race</strong>
+          <small>One circuit, 12 karts, full item chaos. Pick your track below.</small>
+        </button>
+        <button class="mode-card" data-mode="trial">
+          <strong>⏱ Time Trial</strong>
+          <small>Three clean laps against your own saved ghost. No items, no excuses.</small>
+        </button>
+        <button class="mode-card" data-mode="battle">
+          <strong>🎈 Gear Battle</strong>
+          <small>Pop rival balloons with seeker acorns in the mill yard arena.</small>
+        </button>
+      </div>
+
+      <h2>Choose your circuit</h2>
+      <div class="track-grid" id="trackGrid"></div>
+
+      <h2>Choose your kart</h2>
+      <div class="kart-grid" id="kartGrid"></div>
+
+      <div class="options-row">
+        <label>Speed class
+          <select id="optClass">
+            <option value="0.85">50cc · gentle</option>
+            <option value="1" selected>100cc · proper</option>
+            <option value="1.16">150cc · spicy</option>
+          </select>
+        </label>
+        <label>Rivals
+          <select id="optDiff">
+            <option value="0.92">Orchard hands</option>
+            <option value="1" selected>Cup contenders</option>
+            <option value="1.06">Golden-key hunters</option>
+          </select>
+        </label>
+        <label>Laps
+          <select id="optLaps">
+            <option value="2">2 laps</option>
+            <option value="3" selected>3 laps</option>
+            <option value="5">5 laps</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="optMirror"> Mirror circuit</label>
+        <label class="check"><input type="checkbox" id="optSound" checked> Sound</label>
+      </div>
+
+      <button id="startBtn" class="big-btn">Wind up &amp; race →</button>
+      <p class="controls-line">
+        <b>W A S D / arrows</b> drive · <b>Shift</b> drift (hold through a bend for mini-turbo) ·
+        <b>Space / click</b> use item · <b>P</b> pause · <b>R</b> restart · <b>M</b> mute ·
+        hold <b>mouse</b> left/right of your kart to steer
+      </p>
+      <p class="controls-line dim">Collect brass gears for a little extra top speed. Slipstream a rival to charge a draft boost.
+        Items favour racers who are behind — the lead is never safe.</p>
+    </div>
+  </section>
+
+  <!-- Pause -->
+  <section id="pause" class="overlay hidden">
+    <div class="panel small-panel">
+      <h2>Paused</h2>
+      <p>The orchard holds its breath.</p>
+      <button id="resumeBtn" class="big-btn">Resume race</button>
+      <button id="restartBtn" class="ghost-btn">Restart race</button>
+      <button id="quitBtn" class="ghost-btn">Back to menu</button>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="results" class="overlay hidden">
+    <div class="panel results-panel">
+      <div class="badge" id="resultsBadge">RACE RESULT</div>
+      <h2 id="resultsTitle">Finish!</h2>
+      <div id="podium"></div>
+      <table id="resultsTable"></table>
+      <div id="champBox"></div>
+      <div class="results-actions">
+        <button id="nextBtn" class="big-btn">Next race →</button>
+        <button id="againBtn" class="ghost-btn">Race again</button>
+        <button id="menuBtn" class="ghost-btn">Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="hidden"></div>
+</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
